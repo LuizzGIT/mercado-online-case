@@ -1,5 +1,6 @@
 import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '../config/database';
+import type { Produto } from './Produto';
 
 export class ItemCompra extends Model {
   declare id: number;
@@ -7,6 +8,7 @@ export class ItemCompra extends Model {
   declare produtoId: number;
   declare quantidade: number;
   declare precoUnitario: string;
+  declare produto?: Produto;
 }
 
 ItemCompra.init(
