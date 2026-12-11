@@ -19,8 +19,7 @@ export default function ProdutoCard({ produto, onAdicionar }: Props) {
   }
 
   return (
-    <Card variant="outlined">
-      <CardContent>
+    <Card variant="outlined" sx={{ opacity: esgotado ? 0.6 : 1 }}>      <CardContent>
         <Stack
           direction="row"
           spacing={2}

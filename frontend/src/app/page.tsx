@@ -98,56 +98,58 @@ export default function Home() {
   }
 
   return (
-    <Container maxWidth="lg" sx={{ py: 4 }}>
-      <Typography variant="h4" component="h1" gutterBottom>
-        Mercado Online
-      </Typography>
+    <Box sx={{ minHeight: '100vh', bgcolor: 'grey.100' }}>
+      <Container maxWidth="lg" sx={{ py: 4 }}>
+        <Typography variant="h4" component="h1" sx={{ fontWeight: 600, mb: 3 }}>
+          Mercado Online
+        </Typography>
 
-      {erro && (
-        <Alert severity="error" sx={{ mb: 2 }} onClose={() => setErro(null)}>
-          {erro}
-        </Alert>
-      )}
-      {sucesso && (
-        <Alert severity="success" sx={{ mb: 2 }} onClose={() => setSucesso(null)}>
-          {sucesso}
-        </Alert>
-      )}
+        {erro && (
+          <Alert severity="error" sx={{ mb: 2 }} onClose={() => setErro(null)}>
+            {erro}
+          </Alert>
+        )}
+        {sucesso && (
+          <Alert severity="success" sx={{ mb: 2 }} onClose={() => setSucesso(null)}>
+            {sucesso}
+          </Alert>
+        )}
 
-      <Box
-        sx={{
-          display: 'grid',
-          gap: 3,
-          gridTemplateColumns: { xs: '1fr', md: '2fr 1fr' },
-          alignItems: 'start',
-        }}
-      >
-        <Box>
-          <Typography variant="h5" gutterBottom>
-            Produtos
-          </Typography>
-          <Stack spacing={2}>
-            {produtos.map((produto) => (
-              <ProdutoCard key={produto.id} produto={produto} onAdicionar={adicionar} />
-            ))}
-          </Stack>
+        <Box
+          sx={{
+            display: 'grid',
+            gap: 3,
+            gridTemplateColumns: { xs: '1fr', md: '2fr 1fr' },
+            alignItems: 'start',
+          }}
+        >
+          <Box>
+            <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
+              Produtos
+            </Typography>
+            <Stack spacing={2}>
+              {produtos.map((produto) => (
+                <ProdutoCard key={produto.id} produto={produto} onAdicionar={adicionar} />
+              ))}
+            </Stack>
+          </Box>
+
+          <Carrinho
+            itens={carrinho}
+            enviando={enviando}
+            onAlterar={alterarQuantidade}
+            onRemover={remover}
+            onFinalizar={finalizar}
+          />
         </Box>
 
-        <Carrinho
-          itens={carrinho}
-          enviando={enviando}
-          onAlterar={alterarQuantidade}
-          onRemover={remover}
-          onFinalizar={finalizar}
-        />
-      </Box>
+        <Divider sx={{ my: 4 }} />
 
-      <Divider sx={{ my: 4 }} />
-
-      <Typography variant="h5" gutterBottom>
-        Histórico de compras
-      </Typography>
-      <HistoricoLista compras={compras} />
-    </Container>
+        <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
+          Histórico de compras
+        </Typography>
+        <HistoricoLista compras={compras} />
+      </Container>
+    </Box>
   );
 }

@@ -13,8 +13,7 @@ interface Props {
 
 export default function Carrinho({ itens, enviando, onAlterar, onRemover, onFinalizar }: Props) {
   return (
-    <Card variant="outlined">
-      <CardContent>
+    <Card variant="outlined" sx={{ position: { md: 'sticky' }, top: { md: 16 } }}>      <CardContent>
         <Typography variant="h6" gutterBottom>
           Carrinho
         </Typography>
